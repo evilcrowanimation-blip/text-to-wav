@@ -1,0 +1,5 @@
+# Add to your .env (example)
+
+GOOGLE_APPLICATION_CREDENTIALS=C:\\laragon\\www\\wav-to-text\\keys\\service-account.json
+GOOGLE_CLOUD_STORAGE_BUCKET=your-gcs-bucket-name
+GOOGLE_SPEECH_LANGUAGE=bn-BD

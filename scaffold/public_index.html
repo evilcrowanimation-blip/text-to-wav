@@ -1,0 +1,38 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Wav  Text  Upload</title>
+</head>
+<body>
+  <h1>Upload audio (WAV/MP3)</h1>
+  <input type="file" id="audio" accept="audio/*">
+  <select id="lang">
+    <option value="bn-BD">Bangla (bn-BD)</option>
+    <option value="en-US">English (en-US)</option>
+  </select>
+  <button id="upload">Upload</button>
+  <pre id="result" style="white-space:pre-wrap;border:1px solid #ccc;padding:10px;margin-top:10px;"></pre>
+
+<script>
+document.getElementById('upload').addEventListener('click', async () => {
+  const file = document.getElementById('audio').files[0];
+  if (!file) return alert('Select a file');
+  const form = new FormData();
+  form.append('audio', file);
+  form.append('language', document.getElementById('lang').value);
+
+  try {
+    const res = await fetch('/api/transcribe', {
+      method: 'POST',
+      body: form
+    });
+    const data = await res.json();
+    document.getElementById('result').innerText = JSON.stringify(data, null, 2);
+  } catch (err) {
+    document.getElementById('result').innerText = err.toString();
+  }
+});
+</script>
+</body>
+</html>

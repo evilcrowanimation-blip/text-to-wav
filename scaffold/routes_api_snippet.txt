@@ -1,0 +1,6 @@
+// Add to routes/api.php
+
+use Illuminate\\Support\\Facades\\Route;
+use App\\Http\\Controllers\\TranscriptionController;
+
+Route::post('/transcribe', [TranscriptionController::class, 'transcribe']);
